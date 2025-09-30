@@ -56,6 +56,42 @@ describe("ShoppingCart", () => {
     expect(cart.cartTax).toBe(40);
   });
 
+  test("decrease quantity with negative numbers", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 3 });
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: -2 });
+
+    expect(cart.cart.length).toBe(1);
+    expect(cart.cart[0].quantity).toBe(1);
+  });
+
+  test("removes product when quantity is 0 och negative", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: -3 });
+    cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 0 });
+
+    expect(cart.cart.length).toBe(0);
+  });
+
+  test("add more than one product to cart and updates total with addProduct", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
+    cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
+
+    expect(cart.cart.length).toBe(2);
+    expect(cart.cart[1]).toEqual({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
+    expect(cart.cartTotalInclTax).toBe(300);
+    expect(cart.cartTotalExclTax).toBe(240);
+    expect(cart.cartTax).toBe(60);
+  });
+
+  test("product quantity adds up to total quantity", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 3 });
+    cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 2 });
+
+    const totalQuantity = cart.cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    expect(cart.cart.length).toBe(2);
+    expect(totalQuantity).toBe(5);
+  });
+
   test("applyVocher and reduce total", () => {
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.applyVoucher("418_I'm_A_Teapot");
