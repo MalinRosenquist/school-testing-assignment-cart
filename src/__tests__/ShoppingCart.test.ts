@@ -1,9 +1,18 @@
 import { ShoppingCart } from "../cart/ShoppingCart";
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, beforeEach } from "vitest";
 
 describe("ShoppingCart", () => {
+  let cart: ShoppingCart;
+
+  beforeEach(() => {
+    cart = new ShoppingCart();
+  });
+
+  test("check if cart is empty", () => {
+    expect(cart.cart.length).toBe(0);
+  });
+
   test("add product to cart and updates total with addProduct", () => {
-    const cart = new ShoppingCart();
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
 
     expect(cart.cart.length).toBe(1);
@@ -14,7 +23,6 @@ describe("ShoppingCart", () => {
   });
 
   test("add more than one product to cart and updates total with addPRoduct", () => {
-    const cart = new ShoppingCart();
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
 
@@ -26,7 +34,6 @@ describe("ShoppingCart", () => {
   });
 
   test("after removeProduct cart.length should be 1", () => {
-    const cart = new ShoppingCart();
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
     cart.removeProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
@@ -39,7 +46,6 @@ describe("ShoppingCart", () => {
   });
 
   test("increase quantity when product added to cart more than once", () => {
-    const cart = new ShoppingCart();
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
 
@@ -51,7 +57,6 @@ describe("ShoppingCart", () => {
   });
 
   test("applyVocher and reduce total", () => {
-    const cart = new ShoppingCart();
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.applyVoucher("418_I'm_A_Teapot");
 
@@ -62,7 +67,6 @@ describe("ShoppingCart", () => {
   });
 
   test("empty cart and remove voucher with clearCart", () => {
-    const cart = new ShoppingCart();
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.applyVoucher("418_I'm_A_Teapot");
     cart.clearCart();
@@ -73,8 +77,56 @@ describe("ShoppingCart", () => {
     expect(cart.cartTotalExclTax).toBe(0);
     expect(cart.cartTax).toBe(0);
   });
-});
 
-// Testa placeOrder med fel
-// Testa placeOrder med tom cart
-// Testa placeOrder där allt är korrekt
+  test("invalid customer info", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
+    const notValidCustomer = {
+      firstName: "Ann@",
+      lastName: "Svensson",
+      email: "anna@example.com",
+      phoneNumber: "070123456",
+      address: "Lillgtan 2",
+      postalCode: "12345",
+      city: "Ystad",
+    };
+
+    const result = cart.placeOrder(notValidCustomer);
+
+    expect(result.success).toBe(false);
+    expect(result).toMatchObject({ success: false, error: "Invalid first name" });
+  });
+
+  test("place order with empty cart", () => {
+    const validCustomer = {
+      firstName: "Anna",
+      lastName: "Svensson",
+      email: "anna@example.com",
+      phoneNumber: "070123456",
+      address: "Lillgtan 2",
+      postalCode: "12345",
+      city: "Ystad",
+    };
+
+    const result = cart.placeOrder(validCustomer);
+
+    expect(cart.cart.length).toBe(0);
+    expect(result).toMatchObject({ success: false, error: "Cart is empty" });
+  });
+
+  test("valid customer info", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
+    const validCustomer = {
+      firstName: "Anna",
+      lastName: "Svensson",
+      email: "anna@example.com",
+      phoneNumber: "070123456",
+      address: "Lillgtan 2",
+      postalCode: "12345",
+      city: "Ystad",
+    };
+
+    const result = cart.placeOrder(validCustomer);
+
+    expect(result.success).toBe(true);
+  });
+});
