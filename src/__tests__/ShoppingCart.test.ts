@@ -103,6 +103,19 @@ describe("ShoppingCart", () => {
     expect(cart.cartTax).toBe(15);
   });
 
+  test("not accept the same voucher code twice", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
+
+    cart.applyVoucher("418_I'm_A_Teapot");
+    const priceAfterFirstTry = cart.cart[0].price;
+
+    cart.applyVoucher("418_I'm_A_Teapot");
+    const priceAfterSecondTry = cart.cart[0].price;
+
+    expect(priceAfterFirstTry).toBe(75);
+    expect(priceAfterSecondTry).toBe(75);
+  });
+
   test("empty cart and remove voucher with clearCart", () => {
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.applyVoucher("418_I'm_A_Teapot");
