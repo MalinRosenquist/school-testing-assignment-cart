@@ -1,6 +1,10 @@
 import type { ICustomer } from "../types/ICustomer";
 
 export function validateCustomer(customer: ICustomer) {
+  if (!customer) {
+    throw new Error("Customer data is missing");
+  }
+
   const nameRegex = /^[a-zåäö\- ]+$/;
   const emailRegex = /^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,6}$/;
   const phoneRegex = /^(\+46|0)[0-9]{7,9}$/;
