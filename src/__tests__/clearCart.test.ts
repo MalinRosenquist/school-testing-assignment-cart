@@ -13,8 +13,3 @@ describe("clearCart", () => {
     expect(result.length).toBe(0);
   });
 });
-
-// Totalsumma nollställs
-// Inga produkter finns kvar
-// Cart är tom efter clearCart
-//
