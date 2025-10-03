@@ -1,3 +1,4 @@
+import { placeOrder } from "../cart/placeOrder";
 import { ShoppingCart } from "../cart/ShoppingCart";
 import { describe, test, expect, beforeEach } from "vitest";
 
@@ -167,5 +168,11 @@ describe("ShoppingCart", () => {
     const result = cart.placeOrder(validCustomer);
 
     expect(result.success).toBe(true);
+  });
+
+  test("throws error if customer is unvalid", () => {
+    const cart = [{ productId: 3, name: "Handduk", price: 100, quantity: 0 }];
+
+    expect(() => placeOrder(cart, undefined as any)).toThrow("Customer data is missing");
   });
 });
