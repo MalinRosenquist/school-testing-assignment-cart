@@ -24,8 +24,12 @@ describe("validateCustomer", () => {
     expect(() => validateCustomer({ ...validCustomer, lastName: "Rostig!" })).toThrow("Invalid last name");
   });
 
-  test("rejects invalid email", () => {
+  test("rejects invalid email with more than one dot", () => {
     expect(() => validateCustomer({ ...validCustomer, email: "rostiga_olof@example..com" })).toThrow("Invalid email");
+  });
+
+  test("rejects invalid email", () => {
+    expect(() => validateCustomer({ ...validCustomer, email: "rostiga_olof@.com" })).toThrow("Invalid email");
   });
 
   test("rejects invalid phone number", () => {
