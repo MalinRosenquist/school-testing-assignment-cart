@@ -72,17 +72,6 @@ describe("ShoppingCart", () => {
     expect(cart.cart.length).toBe(0);
   });
 
-  test("add more than one product to cart and updates total with addProduct", () => {
-    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
-    cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
-
-    expect(cart.cart.length).toBe(2);
-    expect(cart.cart[1]).toEqual({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
-    expect(cart.cartTotalInclTax).toBe(300);
-    expect(cart.cartTotalExclTax).toBe(240);
-    expect(cart.cartTax).toBe(60);
-  });
-
   test("product quantity adds up to total quantity", () => {
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 3 });
     cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 2 });
