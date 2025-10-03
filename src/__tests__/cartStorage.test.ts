@@ -13,7 +13,7 @@ describe("cartStorage", () => {
     localStorage.clear();
   });
 
-  test("save cart to local storage", () => {
+  test("save cart to local storage successfully", () => {
     saveLocalCart(mockCart);
 
     const result = localStorage.getItem("shoppingCart");
@@ -25,10 +25,16 @@ describe("cartStorage", () => {
     localStorage.setItem("shoppingCart", JSON.stringify(mockCart));
 
     const result = loadLocalCart();
-    console.log(result);
+
     expect(result).toEqual(mockCart);
   });
-  // Fetch cart from local storage
+
+  test("load emtyp cart if nothing is saved in localStorage", () => {
+    localStorage.removeItem("shoppingCart");
+    const result = loadLocalCart();
+    console.log(result);
+    expect(result).toEqual([]);
+  });
 
   // Could not save to local storage
 
