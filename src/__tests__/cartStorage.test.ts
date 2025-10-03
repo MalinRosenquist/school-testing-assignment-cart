@@ -1,4 +1,4 @@
-import { loadLocalCart, saveLocalCart } from "../cart/cartStorage";
+import { clearLocalCart, loadLocalCart, saveLocalCart } from "../cart/cartStorage";
 import { describe, test, expect, beforeEach } from "vitest";
 import type { ICartItem } from "../types/ICartItem";
 
@@ -29,14 +29,20 @@ describe("cartStorage", () => {
     expect(result).toEqual(mockCart);
   });
 
-  test("load emtyp cart if nothing is saved in localStorage", () => {
+  test("load empty cart if nothing is saved in localStorage", () => {
     localStorage.removeItem("shoppingCart");
+
     const result = loadLocalCart();
-    console.log(result);
+
     expect(result).toEqual([]);
   });
 
-  // Could not save to local storage
+  test("clear items from cart in localStorage", () => {
+    localStorage.setItem("shoppingCart", JSON.stringify(mockCart));
 
-  // Could not fetch from local storage
+    clearLocalCart();
+    const result = localStorage.getItem("shoppingCart");
+
+    expect(result).toEqual(JSON.stringify([]));
+  });
 });
