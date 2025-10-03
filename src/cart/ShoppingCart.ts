@@ -42,6 +42,8 @@ export class ShoppingCart {
   }
 
   applyVoucher(code: string): void {
+    if (this.appliedVoucherCode === code) return;
+
     this.cart = applyVoucher(this.cart, code);
     this.appliedVoucherCode = code;
     this.updateTotal();
