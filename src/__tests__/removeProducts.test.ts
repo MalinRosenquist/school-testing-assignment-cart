@@ -26,11 +26,15 @@ describe("removeProducts", () => {
   });
 
   test("decrease quantity when removing less than existing quantity", () => {
-    const cart = [{ productId: 1, name: "Godispåse", price: 25, quantity: 3 }];
+    const cart = [
+      { productId: 1, name: "Godispåse", price: 25, quantity: 3 },
+      { productId: 3, name: "Handduk", price: 100, quantity: 1 },
+    ];
     const productToRemove: ICartItem = { productId: 1, name: "Godispåse", price: 25, quantity: 2 };
 
     const result = removeProduct(cart, productToRemove);
 
+    expect(result[0].quantity).toBe(1);
     expect(result[0].quantity).toBe(1);
   });
 
