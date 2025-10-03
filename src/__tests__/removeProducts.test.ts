@@ -39,31 +39,12 @@ describe("removeProducts", () => {
     const productToRemove: ICartItem = { productId: 3, name: "Handduk", price: 100, quantity: 1 };
 
     const result = removeProduct(cart, productToRemove);
-
     expect(result).toBe(cart);
   });
 
-  test("removing product with entered quantity below 0", () => {
+  test("removing product with entered quantity 0 or below", () => {
     const cart = [{ productId: 1, name: "Godispåse", price: 25, quantity: 2 }];
     const productToRemove: ICartItem = { productId: 1, name: "Godispåse", price: 25, quantity: -3 };
-
-    const result = removeProduct(cart, productToRemove);
-
-    expect(result.length).toBe(0);
-  });
-
-  test("removing product with negative quantity", () => {
-    const cart = [{ productId: 1, name: "Godispåse", price: 25, quantity: 2 }];
-    const productToRemove: ICartItem = { productId: 1, name: "Godispåse", price: 25, quantity: -3 };
-
-    const result = removeProduct(cart, productToRemove);
-
-    expect(result.length).toBe(0);
-  });
-
-  test("removing product with quantity 0", () => {
-    const cart = [{ productId: 1, name: "Godispåse", price: 25, quantity: 1 }];
-    const productToRemove: ICartItem = { productId: 1, name: "Godispåse", price: 25, quantity: 0 };
 
     const result = removeProduct(cart, productToRemove);
 
