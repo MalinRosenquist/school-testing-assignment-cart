@@ -2,6 +2,8 @@ import { clearLocalCart, loadLocalCart, saveLocalCart } from "../cart/cartStorag
 import { describe, test, expect, beforeEach } from "vitest";
 import type { ICartItem } from "../types/ICartItem";
 
+const CART_KEY = "shoppingCart";
+
 describe("cartStorage", () => {
   const mockCart: ICartItem[] = [
     { productId: 3, name: "Handduk", price: 100, quantity: 1 },
@@ -16,13 +18,13 @@ describe("cartStorage", () => {
   test("save cart to local storage successfully", () => {
     saveLocalCart(mockCart);
 
-    const result = localStorage.getItem("shoppingCart");
+    const result = localStorage.getItem(CART_KEY);
 
     expect(result).toBe(JSON.stringify(mockCart));
   });
 
   test("load cart from local storage", () => {
-    localStorage.setItem("shoppingCart", JSON.stringify(mockCart));
+    localStorage.setItem(CART_KEY, JSON.stringify(mockCart));
 
     const result = loadLocalCart();
 
@@ -30,7 +32,7 @@ describe("cartStorage", () => {
   });
 
   test("load empty cart if nothing is saved in localStorage", () => {
-    localStorage.removeItem("shoppingCart");
+    localStorage.removeItem(CART_KEY);
 
     const result = loadLocalCart();
 
@@ -38,10 +40,10 @@ describe("cartStorage", () => {
   });
 
   test("clear items from cart in localStorage", () => {
-    localStorage.setItem("shoppingCart", JSON.stringify(mockCart));
+    localStorage.setItem(CART_KEY, JSON.stringify(mockCart));
 
     clearLocalCart();
-    const result = localStorage.getItem("shoppingCart");
+    const result = localStorage.getItem(CART_KEY);
 
     expect(result).toEqual(JSON.stringify([]));
   });
