@@ -47,4 +47,15 @@ describe("updateTotal", () => {
 
     expect(result).toEqual({ cartTotalExclTax: 0, cartTax: 0, cartTotalInclTax: 0 });
   });
+
+  test("allow only two decimals", () => {
+    const cart = [
+      { productId: 3, name: "Handduk", price: 65.99, quantity: 1 },
+      { productId: 8, name: "Termos", price: 47.157, quantity: 1 },
+    ];
+
+    const result = updateTotal(cart);
+
+    expect(result).toEqual({ cartTotalExclTax: 90.52, cartTax: 22.63, cartTotalInclTax: 113.15 });
+  });
 });
