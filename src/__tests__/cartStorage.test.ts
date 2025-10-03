@@ -1,8 +1,6 @@
-import { saveLocalCart } from "../cart/cartStorage";
+import { loadLocalCart, saveLocalCart } from "../cart/cartStorage";
 import { describe, test, expect, beforeEach } from "vitest";
 import type { ICartItem } from "../types/ICartItem";
-
-// VÄNTA PÅ NÄSTA LEKTION
 
 describe("cartStorage", () => {
   const mockCart: ICartItem[] = [
@@ -19,10 +17,17 @@ describe("cartStorage", () => {
     saveLocalCart(mockCart);
 
     const result = localStorage.getItem("shoppingCart");
-    console.log(result);
+
     expect(result).toBe(JSON.stringify(mockCart));
   });
 
+  test("load cart from local storage", () => {
+    localStorage.setItem("shoppingCart", JSON.stringify(mockCart));
+
+    const result = loadLocalCart();
+    console.log(result);
+    expect(result).toEqual(mockCart);
+  });
   // Fetch cart from local storage
 
   // Could not save to local storage
