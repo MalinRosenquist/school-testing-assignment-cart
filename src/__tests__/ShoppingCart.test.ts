@@ -5,6 +5,7 @@ describe("ShoppingCart", () => {
   let cart: ShoppingCart;
 
   beforeEach(() => {
+    localStorage.clear();
     cart = new ShoppingCart();
   });
 
