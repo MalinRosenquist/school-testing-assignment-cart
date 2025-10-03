@@ -22,15 +22,7 @@ describe("addProduct", () => {
   });
 
   test("increase quantity for existing product in cart", () => {
-    const cart = [
-      {
-        productId: 1,
-        name: "Godispåse",
-        price: 25,
-        quantity: 1,
-      },
-    ];
-
+    const cart = [{ productId: 1, name: "Godispåse", price: 25, quantity: 1 }];
     const newProduct: ICartItem = { productId: 1, name: "Godispåse", price: 25, quantity: 1 };
 
     const result = addProduct(cart, newProduct);
@@ -38,9 +30,17 @@ describe("addProduct", () => {
     expect(result[0].quantity).toBe(2);
   });
 
+  test("remove product when quantity is 0 och lower", () => {
+    const cart: ICartItem[] = [{ productId: 5, name: "Tomater", price: 30, quantity: 1 }];
+    const newProduct: ICartItem = { productId: 5, name: "Tomater", price: 30, quantity: -2 };
+
+    const result = addProduct(cart, newProduct);
+
+    expect(result).toHaveLength(0);
+  });
+
   test("verify product has correct details when added to empty cart", () => {
     const cart: ICartItem[] = [];
-
     const newProduct: ICartItem = { productId: 5, name: "Tomater", price: 30, quantity: 1 };
 
     const result = addProduct(cart, newProduct);
@@ -49,14 +49,7 @@ describe("addProduct", () => {
   });
 
   test("verify second product added to cart has correct details", () => {
-    const cart: ICartItem[] = [
-      {
-        productId: 1,
-        name: "Godispåse",
-        price: 25,
-        quantity: 1,
-      },
-    ];
+    const cart = [{ productId: 1, name: "Godispåse", price: 25, quantity: 1 }];
 
     const newProduct: ICartItem = { productId: 5, name: "Tomater", price: 30, quantity: 1 };
 
