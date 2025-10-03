@@ -2,7 +2,7 @@ import type { ICartItem } from "../types/ICartItem";
 import type { ICustomer } from "../types/ICustomer";
 import { addProduct } from "./addProduct";
 import { applyVoucher } from "./applyVoucher";
-// import { clearLocalCart, loadLocalCart, saveLocalCart } from "./cartStorage";
+import { clearLocalCart, loadLocalCart, saveLocalCart } from "./cartStorage";
 import { clearCart } from "./clearCart";
 import { placeOrder } from "./placeOrder";
 import { removeProduct } from "./removeProduct";
@@ -18,8 +18,8 @@ export class ShoppingCart {
   // Initial execution of methods, checks if there are products in localstorage
   // and adds total
   constructor() {
-    // this.cart = loadLocalCart();
-    // this.updateTotal();
+    this.cart = loadLocalCart();
+    this.updateTotal();
   }
 
   updateTotal(): void {
@@ -32,26 +32,26 @@ export class ShoppingCart {
   addProduct(product: ICartItem): void {
     this.cart = addProduct(this.cart, product);
     this.updateTotal();
-    // saveLocalCart(this.cart);
+    saveLocalCart(this.cart);
   }
 
   removeProduct(product: ICartItem): void {
     this.cart = removeProduct(this.cart, product);
     this.updateTotal();
-    // saveLocalCart(this.cart);
+    saveLocalCart(this.cart);
   }
 
   applyVoucher(code: string): void {
     this.cart = applyVoucher(this.cart, code);
     this.appliedVoucherCode = code;
     this.updateTotal();
-    // saveLocalCart(this.cart);
+    saveLocalCart(this.cart);
   }
 
   clearCart(): void {
     this.cart = clearCart(this.cart);
     this.appliedVoucherCode = null;
-    // clearLocalCart();
+    clearLocalCart();
     this.updateTotal();
   }
 
