@@ -68,7 +68,8 @@ export class ShoppingCart {
       if (error instanceof Error) {
         return { success: false, error: error.message };
       }
-      throw error;
+      console.error("Unexpected error:", error);
+      return { success: false, error: "An unknown error has occured" };
     }
   }
 }
