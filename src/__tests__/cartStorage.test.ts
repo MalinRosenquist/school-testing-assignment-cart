@@ -79,4 +79,16 @@ describe("cartStorage", () => {
     expect(consoleSpy).toHaveBeenCalledWith("Could not save cart to localStorage", mockError);
   });
 
+  test("logs error if could get cart from localStorage", () => {
+    const mockError = new Error("localStorage is broken");
+
+    getItemSpy.mockImplementation(() => {
+      throw mockError;
+    });
+
+    const result = loadLocalCart();
+
+    expect(result).toEqual([]);
+    expect(consoleSpy).toHaveBeenCalledWith("Could not get cart from localStorage", mockError);
+  });
 });
