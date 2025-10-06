@@ -1,6 +1,7 @@
 import { placeOrder } from "../cart/placeOrder";
 import { ShoppingCart } from "../cart/ShoppingCart";
-import { describe, test, expect, beforeEach } from "vitest";
+import { describe, test, expect, beforeEach, vi } from "vitest";
+import * as placeOrderFn from "../cart/placeOrder";
 
 describe("ShoppingCart", () => {
   let cart: ShoppingCart;
@@ -171,8 +172,25 @@ describe("ShoppingCart", () => {
   });
 
   test("throws error if customer is unvalid", () => {
-    const cart = [{ productId: 3, name: "Handduk", price: 100, quantity: 0 }];
+    const cart = [{ productId: 3, name: "Handduk", price: 100, quantity: 1 }];
 
     expect(() => placeOrder(cart, undefined as any)).toThrow("Customer data is missing");
+  });
+
+  test("placeOrder returns unknown error for unexpected error types", () => {
+    cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
+
+    vi.spyOn(placeOrderFn, "placeOrder").mockImplementation(() => {
+      throw "Unexpected string error";
+    });
+
+    const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const result = cart.placeOrder({} as any);
+
+    expect(consoleErrorSpy).toHaveBeenCalledWith("Unexpected error:", "Unexpected string error");
+    expect(result).toEqual({ success: false, error: "An unknown error has occured" });
+
+    consoleErrorSpy.mockRestore();
   });
 });
