@@ -16,7 +16,7 @@ export function loadLocalCart(): ICartItem[] {
     if (!data) return [];
     return JSON.parse(data);
   } catch (error) {
-    console.error("Could not load from localStorage", error);
+    console.error("Could not get cart from localStorage", error);
     return [];
   }
 }
