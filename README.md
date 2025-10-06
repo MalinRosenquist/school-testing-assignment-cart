@@ -32,7 +32,9 @@ This project focuses on automated unit testing, mocking and automation of test r
 
 I chose to define most of my mock data directly within each individual test case. This descision was based on the fact that each test has different requirements - for example: empty cart, negative quantities and different validations. I found that keeping the mock data isolated makes the tests easier to read and understand.
 
-### Tests included
+### Unit testing
+
+The majority of the tests in this project are **unit tests** focused on individual functions and small pieces of logic. These tests ensure that each function behaves correctly in isolation, covering edge cases, input validation and expected outputs.
 
 - Cart is empty on initialization
 - Adding products updates cart length and product data correctly
@@ -43,6 +45,17 @@ I chose to define most of my mock data directly within each individual test case
 - Prevent placing an order with an empty cart
 - Order placement handles unexpected errors gracefully
 - Persistence of cart data via localStorage
+
+### Intergration testing
+
+In addition to unit tests, **integration tests** have been implemented for the "ShoppinCart" class. These tests verify that multiple that multiple methods and features work correctly together.
+
+- Adding and removing products from the cart and verifying the cart's content and totals.
+- Applying voucher discounts and ensuring prices and totals update correctly.
+- Validating customer information during order placement.
+- Handling edge cases like invalid customer data or empty carts when placing orders.
+- Ensuring that the cart state resets properly after clearing or placing an order.
+- Testing error handling and unexpected error scenarios within the order process.
 
 ### Test coverage
 
