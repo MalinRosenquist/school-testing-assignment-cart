@@ -12,21 +12,21 @@ describe("cartStorage", () => {
 
   const getItemSpy = vi.spyOn(Storage.prototype, "getItem");
   const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
-  const consoleSpy = vi.spyOn(console, "error");
+  const consoleErrorSpy = vi.spyOn(console, "error");
 
   // Resets localstorage & spy before each test
   beforeEach(() => {
     localStorage.clear();
     getItemSpy.mockClear();
     setItemSpy.mockClear();
-    consoleSpy.mockClear();
+    consoleErrorSpy.mockClear();
   });
 
   // Restores spy before each test
   afterAll(() => {
     getItemSpy.mockRestore();
     setItemSpy.mockRestore();
-    consoleSpy.mockRestore();
+    consoleErrorSpy.mockRestore();
   });
 
   test("save cart to local storage successfully", () => {
@@ -76,7 +76,7 @@ describe("cartStorage", () => {
     const result = saveLocalCart(mockCart);
 
     expect(result).toBe(undefined);
-    expect(consoleSpy).toHaveBeenCalledWith("Could not save cart to localStorage", mockError);
+    expect(consoleErrorSpy).toHaveBeenCalledWith("Could not save cart to localStorage", mockError);
   });
 
   test("logs error if could get cart from localStorage", () => {
@@ -89,6 +89,6 @@ describe("cartStorage", () => {
     const result = loadLocalCart();
 
     expect(result).toEqual([]);
-    expect(consoleSpy).toHaveBeenCalledWith("Could not get cart from localStorage", mockError);
+    expect(consoleErrorSpy).toHaveBeenCalledWith("Could not get cart from localStorage", mockError);
   });
 });
