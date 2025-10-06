@@ -28,6 +28,10 @@ This project focuses on automated unit testing, mocking and automation of test r
 
 ## Testing
 
+### Mock data strategy
+
+I chose to define most of my mock data directly within each individual test case. This descision was based on the fact that each test has different requirements - for example: empty cart, negative quantities and different validations. I found that keeping the mock data isolated makes the tests easier to read and understand.
+
 ### Tests included
 
 - Cart is empty on initialization
