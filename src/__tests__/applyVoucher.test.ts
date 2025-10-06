@@ -26,7 +26,7 @@ describe("applyVoucher", () => {
     const cart = [{ productId: 1, name: "Godispåse", price: -5, quantity: 1 }];
 
     const result = applyVoucher(cart, "418_I'm_A_Teapot");
-    console.log(result);
+
     expect(result[0].price).toBeGreaterThanOrEqual(0);
   });
 });
