@@ -25,7 +25,7 @@ describe("ShoppingCart", () => {
     expect(cart.cartTax).toBe(20);
   });
 
-  test("add more than one product to cart and updates total with addPRoduct", () => {
+  test("add more than one product to cart and updates total with addProduct", () => {
     cart.addProduct({ productId: 1, name: "Godispåse", price: 100, quantity: 1 });
     cart.addProduct({ productId: 2, name: "Nalle", price: 200, quantity: 1 });
 
