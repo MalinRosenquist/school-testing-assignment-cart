@@ -8,29 +8,29 @@ This project focuses on automated unit testing, mocking and automation of test r
 
 ## Features & Implementation Notes
 
-- **Add product:** <br>
+- **Add product:**  
   Adds a product or increases quantity if already in the cart. Products with zero or negative quantities are removed.
 
-- **Remove product:** <br>
+- **Remove product:**  
   Decreases quantity or removes product completely if quantity reaches zero or less.
 
-- **Apply voucher:** <br>
+- **Apply voucher:**  
   Applies a 25% discount to product prices if the voucher code `"418_I'm_A_Teapot"` is used. Prices are never reduced below zero. The same voucher code cannot be applied multiple times within the same cart instance.
 
-- **Local Storage** <br>
-  Cart contents are saved and loaded from localStorage automatically and is cleared when order is successfully placed.
+- **Local Storage:**  
+  Cart contents are saved and loaded from `localStorage` automatically and is cleared when order is successfully placed.
 
-- **Place order:** <br>
-  Place an order if the cart is not empty and customer data passes validation checks.
+- **Place order:**  
+  Orders can be placed only if the cart is not empty and customer data passes validation checks.
 
-- **Clear cart**: <br>
+- **Clear cart:**  
   Empties the cart and resets voucher.
 
 ## Testing
 
 ### Mock data strategy
 
-I chose to define most of my mock data directly within each individual test case. This descision was based on the fact that each test has different requirements - for example: empty cart, negative quantities and different validations. I found that keeping the mock data isolated makes the tests easier to read and understand.
+I chose to define most of my mock data directly within each individual test case. This decision was based on the fact that each test has different requirements — for example: empty cart, negative quantities and different validations. I found that keeping the mock data isolated makes the tests easier to read and understand.
 
 ### Unit testing
 
@@ -46,16 +46,16 @@ The majority of the tests in this project are **unit tests** focused on individu
 - Order placement handles unexpected errors gracefully
 - Persistence of cart data via localStorage
 
-### Intergration testing
+### Integration testing
 
-In addition to unit tests, **integration tests** have been implemented for the "ShoppinCart" class. These tests verify that multiple that multiple methods and features work correctly together.
+In addition to unit tests, **integration tests** have been implemented for the `ShoppingCart` class. These tests verify that multiple methods and features work correctly together.
 
-- Adding and removing products from the cart and verifying the cart's content and totals.
-- Applying voucher discounts and ensuring prices and totals update correctly.
-- Validating customer information during order placement.
-- Handling edge cases like invalid customer data or empty carts when placing orders.
-- Ensuring that the cart state resets properly after clearing or placing an order.
-- Testing error handling and unexpected error scenarios within the order process.
+- Adding and removing products from the cart and verifying the cart's content and totals
+- Applying voucher discounts and ensuring prices and totals update correctly
+- Validating customer information during order placement
+- Handling edge cases like invalid customer data or empty carts when placing orders
+- Ensuring that the cart state resets properly after clearing or placing an order
+- Testing error handling and unexpected error scenarios within the order process
 
 ### Test coverage
 
@@ -67,7 +67,8 @@ Please note that most uncovered lines come from type definition files (.ts files
 
 ## Automation
 
-Tests run automatically on **GitHub Actions** when code is pushed to the main branch. <br>**Husky** is used to run pre-commit hooks locally, ensuring tests pass and code quality checks before committing.
+Tests run automatically on **GitHub Actions** when code is pushed to the main branch.  
+**Husky** is used to run pre-commit hooks locally, ensuring tests pass and code quality checks before committing.
 
 ## Technologies & Tools
 
@@ -79,4 +80,4 @@ Tests run automatically on **GitHub Actions** when code is pushed to the main br
 
 ## Author
 
-- [Malin Rosenquist](https://www.github.com/malinrosenquist)
+- [Malin Rosenquist](https://github.com/malinrosenquist)
